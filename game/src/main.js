@@ -255,14 +255,21 @@ function setupCoverShot() {
   run.battle = createBattle(run, currentBoss(run));
   const battle = run.battle;
   battle.turn = 4;
-  battle.hand = ["volt-5", "blood-5", "chip-5", "ghost-5", "volt-9", "chip-k"]
-    .map((id) => cardById(id));
+  battle.hand = [
+    "overcharged-duelist-street", "leeching-duelist-street",
+    "gilded-duelist-street", "phantom-duelist-street",
+    "stormbound-bruiser-epic", "loaded-king-legendary",
+  ].map((id) => cardById(id));
   // Play the four 5s: PAIR + TRIPLE STAMP + QUAD WARRANT + FULL CIRCUIT.
   playCard(run, battle, 0);
   playCard(run, battle, 0);
   playCard(run, battle, 0);
   playCard(run, battle, 0);
-  battle.hand.push(cardById("volt-q"), cardById("ghost-j"), cardById("blood-q"));
+  battle.hand.push(
+    cardById("phantom-queen-epic"),
+    cardById("crimson-jack-rare"),
+    cardById("overcharged-herald-rare"),
+  );
   battle.log = "Four 5s, four suits: QUAD + FULL CIRCUIT! Bank the pot or push?";
   game.screen = "battle";
   render();

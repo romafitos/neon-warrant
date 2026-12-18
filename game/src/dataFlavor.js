@@ -8,7 +8,7 @@ export const BOSS_TAUNTS = {
   charge: [
     "Charging… charging… your obituary is buffering.",
     "Feel that hum? That is your name being erased.",
-    "One more second and the rooftop lights up. With you.",
+    "One more second and the rooftop lights up.",
   ],
   drain: [
     "Your coolant smells like courage. Delicious.",
@@ -16,7 +16,7 @@ export const BOSS_TAUNTS = {
     "I only take a little. Every turn. Forever.",
   ],
   jam: [
-    "Static! Your cards are thinking in traffic now.",
+    "Static! Your cards think in traffic now.",
     "I jammed the signal. Even your luck is buffering.",
     "No bars, no cards, no mercy.",
   ],
@@ -38,7 +38,7 @@ export const HUNTER_LINES = [
   "I did not climb this rooftop to fold.",
   "Your bounty buys my next coat of paint.",
   "Neon looks good on a wanted poster.",
-  "Every combo is a signature. Mine is illegible and expensive.",
+  "Every combo is a signature.",
 ];
 
 export const DISTRICT_POSTCARDS = [

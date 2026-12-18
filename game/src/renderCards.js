@@ -13,7 +13,7 @@ export function escapeHtml(text) {
 export function cardFaceHtml(card, options) {
   const opts = options || {};
   const suit = suitById(card.suit);
-  const classes = ["card", `suit-${card.suit}`];
+  const classes = ["card", `suit-${card.suit}`, `rarity-${card.rarity}`];
   if (opts.playable) classes.push("playable");
   if (opts.unplayable) classes.push("unplayable");
   if (opts.counterGlow) classes.push("counter-glow");
@@ -35,6 +35,8 @@ export function cardFaceHtml(card, options) {
     + `<span class="card-cost" title="energy cost">${card.cost}</span></span>`
     + `<span class="card-suit" title="${suit.name}">${suit.glyph}</span>`
     + `<span class="card-name">${escapeHtml(card.name)}</span>`
+    + `<span class="card-rarity">${escapeHtml(card.modifierName)}`
+    + `${card.rarityMark ? ` ${card.rarityMark}` : " · STREET"}</span>`
     + `<span class="card-effect">${escapeHtml(card.text)}</span>`
     + `<span class="card-badges">${badges.join("")}</span>`
     + `</${tag}>`;

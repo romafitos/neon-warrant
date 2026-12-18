@@ -1,7 +1,9 @@
 // renderGuide.js - the how-to-play guide and the full card vault.
 import { escapeHtml, cardFaceHtml } from "./renderCards.js";
 import { SUITS } from "./dataSuits.js";
-import { CARDS } from "./dataCards.js";
+import {
+  CARDS, ARCHETYPES, MODIFIERS, RARITIES, cardsOfArchetype,
+} from "./dataCards.js";
 import { COMBOS } from "./comboRules.js";
 import { INTENTS } from "./enemyIntent.js";
 import { BOSSES } from "./dataBosses.js";
@@ -49,22 +51,40 @@ export function guideScreenHtml() {
     + `<div class="title-actions">`
     + `<button class="big-btn" data-action="to-modes">▶ START THE HUNT</button>`
     + `<button class="ghost-btn" data-action="to-title">← TITLE</button>`
-    + `<button class="ghost-btn" data-action="to-vault">🎴 CARD VAULT (${CARDS.length})</button>`
+    + `<button class="ghost-btn" data-action="to-vault">🎴 CARD CODEX (${CARDS.length})</button>`
     + `</div></div></div>`;
 }
 
+function codexLegendHtml() {
+  const modifiers = MODIFIERS.map((modifier) => {
+    const suit = SUITS.find((entry) => entry.id === modifier.suit);
+    return `<div class="how-card"><h3><span class="shape" style="color:${suit.color}">`
+      + `${suit.glyph}</span>${modifier.prefix} ${suit.name}</h3>`
+      + `<p>${escapeHtml(modifier.twist)}.</p></div>`;
+  }).join("");
+  const rarities = RARITIES.map((rarity) => (
+    `<span class="count-chip"><b>${rarity.mark || "·"}</b> ${rarity.name}</span>`
+  )).join("");
+  return `<div class="codex-formula">🎴 ${CARDS.length} cards = `
+    + `${ARCHETYPES.length} archetypes × ${MODIFIERS.length} suit-modifiers `
+    + `× ${RARITIES.length} rarities — every printing plays different</div>`
+    + `<div class="how-grid">${modifiers}</div>`
+    + `<div class="count-strip">${rarities}</div>`;
+}
+
 export function vaultScreenHtml() {
-  const sections = SUITS.map((suit) => {
-    const suitCards = CARDS.filter((card) => card.suit === suit.id);
-    const cards = suitCards.map((card) => cardFaceHtml(card, {})).join("");
-    return `<h3 class="vault-suit" style="color:${suit.color}">${suit.glyph} ${suit.name}`
-      + ` — ${escapeHtml(suit.role)} (${suitCards.length} cards)</h3>`
+  const sections = ARCHETYPES.map((archetype) => {
+    const cards = cardsOfArchetype(archetype.id)
+      .map((card) => cardFaceHtml(card, {})).join("");
+    return `<h3 class="vault-suit">${archetype.label} · ${escapeHtml(archetype.name)}`
+      + ` — ${escapeHtml(archetype.job)} (32 printings)</h3>`
       + `<div class="vault-grid">${cards}</div>`;
   }).join("");
   return `<div class="screen"><div class="table-bg"></div>`
     + `<div class="select-layout vault-layout">`
-    + `<div class="kicker">Every warrant in the deck</div>`
-    + `<h2 class="select-title">🎴 CARD VAULT — ${CARDS.length} CARDS</h2>`
+    + `<div class="kicker">Every warrant in the codex</div>`
+    + `<h2 class="select-title">🎴 CARD CODEX — ${CARDS.length} CARDS</h2>`
+    + codexLegendHtml()
     + sections
     + `<div class="title-actions">`
     + `<button class="big-btn" data-action="to-modes">▶ START THE HUNT</button>`

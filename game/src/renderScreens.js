@@ -13,11 +13,11 @@ import { ledgerLine } from "./saveScore.js";
 
 export function countStripHtml() {
   const chips = [
-    [`${CARDS.length}`, "warrant cards"],
-    [`${BOSSES.length}`, "robot bosses"],
+    [`${CARDS.length}`, "codex cards"],
+    [`${BOSSES.length}`, "rival hunters"],
     [`${CONTRACTS.length}`, "contracts"],
     [`${RELICS.length}`, "relics"],
-    [`${COMBOS.length}`, "combo families"],
+    [`${COMBOS.length}`, "combo chains"],
     [`${MODES.length}`, "modes"],
     [`${ACHIEVEMENTS.length}`, "medals"],
     [`${EVENTS.length}`, "rooftop events"],
@@ -37,17 +37,19 @@ export function titleScreenHtml() {
     + `<p class="tagline">Every boss has a price on its chrome head. Play your hand, `
     + `stack combos, then <b>bank the bounty</b> — or <b>push the multiplier</b> and dare the bust.</p>`
     + countStripHtml()
+    + `<div class="codex-formula">🎴 ${CARDS.length} cards = 12 archetypes `
+    + `× 8 suit-modifiers × 4 rarities — every printing plays different</div>`
     + `<div class="title-actions">`
     + `<button class="big-btn" data-action="to-modes">▶ START THE HUNT</button>`
     + `<button class="ghost-btn" data-action="quick-start">⚡ QUICK DUEL</button>`
     + `<button class="ghost-btn" data-action="to-guide">📖 HOW TO HUNT</button>`
-    + `<button class="ghost-btn" data-action="to-vault">🎴 CARD VAULT</button>`
+    + `<button class="ghost-btn" data-action="to-vault">🎴 CARD CODEX (${CARDS.length})</button>`
     + `</div>`
     + `<div class="how-grid">`
     + `<div class="how-card"><h3><span class="shape">⚡♥◆♠</span>4 SUITS, 4 JOBS</h3>`
     + `<p>VOLT bursts, BLOOD heals, CHIP pays, GHOST shields. Colour <b>and</b> shape, never text alone.</p></div>`
     + `<div class="how-card"><h3><span class="shape">👁️</span>READ THE INTENT</h3>`
-    + `<p>The boss telegraphs ATTACK, CHARGE, DRAIN or JAM. The matching suit counters it — green glow shows you how.</p></div>`
+    + `<p>Boss telegraphs ATTACK, CHARGE, DRAIN or JAM. Matching suit counters it — green glow shows how.</p></div>`
     + `<div class="how-card"><h3><span class="shape">🎰</span>BANK OR BUST</h3>`
     + `<p>Combos raise the multiplier. BANK to lock pending × multiplier, PUSH to grow it and risk a bust.</p></div>`
     + `</div>`

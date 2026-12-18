@@ -11,19 +11,22 @@ and dare the bust.
 
 ## The game in numbers
 
-- **96 warrant cards** in 4 suits told apart by colour and shape:
-  VOLT ⚡ bursts, BLOOD ♥ heals, CHIP ◆ pays, GHOST ♠ shields — two full
-  sets of ranks 2–K per suit, each card a different effect mix.
-- **18 robot bosses** from the Bajaj Bandit to the Neon Sultan, each with
-  a readable intent cycle (ATTACK / CHARGE / DRAIN / JAM) that the
-  matching suit counters, plus one face-up telegraphed card in its hand.
-- **10 combo families** — pair, triple stamp, quad warrant, two-pair
-  trap, neon flush, rooftop run, grand run, royal court, full circuit,
-  overclock — that can stack in a single turn.
-- **40 contracts**, **30 relics**, **5 modes** (Bounty Hunt, Neon Duel,
-  Jackpot Run, Sudden Death, Marathon Rain), **32 medals** and
-  **20 rooftop events**, around a bank-or-bust pot that a heavy hit can
-  scatter.
+- **384 codex cards = 12 archetypes × 8 suit-modifiers × 4 rarities**
+  (Street / Rare / Epic / Legendary), every printing a different effect
+  mix, in 4 suits told apart by colour and shape: VOLT ⚡ bursts,
+  BLOOD ♥ heals, CHIP ◆ pays, GHOST ♠ shields. Browse them all in the
+  in-game Card Codex, grouped by archetype.
+- **36 rival robot hunters** from the Bajaj Bandit to the Neon Sultan,
+  each with a readable intent cycle (ATTACK / CHARGE / DRAIN / JAM) that
+  the matching suit counters, plus one face-up telegraphed card in hand.
+- **16 combo chains** — pair, triple stamp, quad warrant, two-pair trap,
+  neon flush, grand flush, rooftop run, grand run, low/high/rainbow
+  runs, royal court, full house, full circuit, overclock, surge — that
+  can stack in a single turn.
+- **60 contracts**, **40 relics**, **6 modes** (Bounty Hunt, Neon Duel,
+  Jackpot Run, Sudden Death, Marathon Rain, High Roller), **40 medals**
+  and **28 rooftop events**, around a bank-or-bust pot that a heavy hit
+  can scatter.
 
 ## How to play
 

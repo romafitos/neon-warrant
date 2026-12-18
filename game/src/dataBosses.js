@@ -1,4 +1,5 @@
-// dataBosses.js - 18 robot bosses across neon Jakarta, weakest to worst.
+// dataBosses.js - 36 rival robot hunters across neon Jakarta, weakest
+// to worst. Every one of them is hunting the same warrant you are.
 // pattern: the intent cycle the player can read and counter. phaseAt: the
 // health fraction where the boss enrages and its pattern tightens.
 export const BOSSES = [
@@ -122,6 +123,132 @@ export const BOSSES = [
     weakness: "ghost", rewardTier: 3,
   },
   {
+    id: "angkot-avenger", name: "ANGKOT AVENGER", title: "stops for nobody, ever",
+    district: "Cawang", hp: 64, attack: 12, bounty: 64, tier: 1,
+    pattern: ["attack", "jam", "attack"], phaseAt: 0.4,
+    quip: "Exact fare, hunter. Your life is not exact.",
+    weakness: "ghost", rewardTier: 1,
+  },
+  {
+    id: "pulsa-pirate", name: "PULSA PIRATE", title: "steals credit, sells it back",
+    district: "Blok M", hp: 68, attack: 12, bounty: 72, tier: 1,
+    pattern: ["jam", "jam", "attack"], phaseAt: 0.4,
+    quip: "Your balance is insufficient for this duel.",
+    weakness: "chip", rewardTier: 1,
+  },
+  {
+    id: "parking-warden", name: "PARKING WARDEN", title: "the whistle of doom",
+    district: "Senayan", hp: 73, attack: 13, bounty: 82, tier: 1,
+    pattern: ["attack", "attack", "drain"], phaseAt: 0.42,
+    quip: "You parked your luck in my spot, hunter.",
+    weakness: "blood", rewardTier: 1,
+  },
+  {
+    id: "banjir-brute", name: "BANJIR BRUTE", title: "floodwater with fists",
+    district: "Kampung Melayu", hp: 79, attack: 13, bounty: 95, tier: 1,
+    pattern: ["drain", "attack", "attack"], phaseAt: 0.42,
+    quip: "The river rises. So does your bill.",
+    weakness: "blood", rewardTier: 1,
+  },
+  {
+    id: "krl-conductor", name: "KRL CONDUCTOR", title: "last train, no refunds",
+    district: "Manggarai", hp: 84, attack: 14, bounty: 105, tier: 1,
+    pattern: ["charge", "attack", "jam"], phaseAt: 0.45,
+    quip: "Mind the gap between you and surviving.",
+    weakness: "volt", rewardTier: 1,
+  },
+  {
+    id: "monas-mascot", name: "MONAS MASCOT", title: "smiles for the tourists",
+    district: "Merdeka Square", hp: 88, attack: 14, bounty: 115, tier: 2,
+    pattern: ["attack", "charge", "attack"], phaseAt: 0.45,
+    quip: "Photo with the mascot costs one hunter.",
+    weakness: "volt", rewardTier: 1,
+  },
+  {
+    id: "pasar-pickpocket", name: "PASAR PICKPOCKET", title: "your deck, lighter now",
+    district: "Tanah Abang", hp: 94, attack: 14, bounty: 128, tier: 2,
+    pattern: ["jam", "attack", "drain", "jam"], phaseAt: 0.45,
+    quip: "Nice hand. Shame if the market took it.",
+    weakness: "chip", rewardTier: 2,
+  },
+  {
+    id: "flyover-falcon", name: "FLYOVER FALCON", title: "stoops from the Semanggi stack",
+    district: "Semanggi", hp: 100, attack: 15, bounty: 142, tier: 2,
+    pattern: ["charge", "attack", "attack"], phaseAt: 0.48,
+    quip: "From up here, every hunter looks like prey.",
+    weakness: "ghost", rewardTier: 2,
+  },
+  {
+    id: "ancol-kraken", name: "ANCOL KRAKEN", title: "eight arms, one warrant",
+    district: "Ancol", hp: 108, attack: 15, bounty: 158, tier: 2,
+    pattern: ["drain", "charge", "attack", "drain"], phaseAt: 0.5,
+    quip: "The bay always collects, hunter.",
+    weakness: "blood", rewardTier: 2,
+  },
+  {
+    id: "blokm-baron", name: "BLOK M BARON", title: "owns the terminal, rents the rain",
+    district: "Blok M", hp: 114, attack: 16, bounty: 172, tier: 2,
+    pattern: ["jam", "charge", "attack", "jam"], phaseAt: 0.5,
+    quip: "Every route in this city pays me first.",
+    weakness: "chip", rewardTier: 2,
+  },
+  {
+    id: "kemang-duchess", name: "KEMANG DUCHESS", title: "brunch, then bloodshed",
+    district: "Kemang", hp: 121, attack: 16, bounty: 188, tier: 2,
+    pattern: ["drain", "jam", "attack", "charge"], phaseAt: 0.5,
+    quip: "Darling, your warrant clashes with my table.",
+    weakness: "blood", rewardTier: 2,
+  },
+  {
+    id: "tebet-tinkerer", name: "TEBET TINKERER", title: "repairs hunters into furniture",
+    district: "Tebet", hp: 128, attack: 17, bounty: 205, tier: 2,
+    pattern: ["attack", "jam", "charge", "attack"], phaseAt: 0.5,
+    quip: "Hold still. This upgrade is permanent.",
+    weakness: "ghost", rewardTier: 2,
+  },
+  {
+    id: "sudirman-shark", name: "SUDIRMAN SHARK", title: "circles the office towers",
+    district: "Sudirman", hp: 135, attack: 17, bounty: 225, tier: 3,
+    pattern: ["charge", "attack", "drain", "attack"], phaseAt: 0.52,
+    quip: "Quarterly earnings: one hunter, liquidated.",
+    weakness: "volt", rewardTier: 2,
+  },
+  {
+    id: "kuningan-mantis", name: "KUNINGAN MANTIS", title: "prays, then strikes",
+    district: "Kuningan", hp: 142, attack: 18, bounty: 248, tier: 3,
+    pattern: ["attack", "charge", "jam", "charge"], phaseAt: 0.55,
+    quip: "Patience is just hunger with manners.",
+    weakness: "volt", rewardTier: 3,
+  },
+  {
+    id: "glodok-dragon", name: "GLODOK DRAGON", title: "hoards unsold electronics",
+    district: "Glodok", hp: 149, attack: 18, bounty: 270, tier: 3,
+    pattern: ["charge", "jam", "attack", "charge"], phaseAt: 0.55,
+    quip: "Every circuit in Glodok bows to me.",
+    weakness: "chip", rewardTier: 3,
+  },
+  {
+    id: "harbour-leviathan", name: "HARBOUR LEVIATHAN", title: "the tide has teeth",
+    district: "Sunda Kelapa", hp: 158, attack: 19, bounty: 300, tier: 3,
+    pattern: ["drain", "attack", "charge", "drain"], phaseAt: 0.55,
+    quip: "Ships sink. Hunters sink faster.",
+    weakness: "blood", rewardTier: 3,
+  },
+  {
+    id: "monorail-revenant", name: "MONORAIL REVENANT", title: "the line that never opened",
+    district: "Rasuna Said", hp: 172, attack: 20, bounty: 360, tier: 3,
+    pattern: ["jam", "charge", "attack", "jam", "charge"], phaseAt: 0.58,
+    quip: "I waited twenty years for a passenger like you.",
+    weakness: "ghost", rewardTier: 3,
+  },
+  {
+    id: "sultan-herald", name: "THE SULTAN'S HERALD", title: "reads your name last",
+    district: "Rooftop of Rooftops", hp: 196, attack: 20, bounty: 460, tier: 3,
+    pattern: ["charge", "drain", "jam", "attack", "charge"], phaseAt: 0.6,
+    quip: "The Sultan has seen your hand. He is amused.",
+    weakness: "chip", rewardTier: 3,
+  },
+  {
     id: "neon-sultan", name: "THE NEON SULTAN", title: "owner of every warrant in Jakarta",
     district: "Rooftop of Rooftops", hp: 218, attack: 21, bounty: 600, tier: 3,
     pattern: ["charge", "jam", "drain", "attack", "attack"], phaseAt: 0.6,
@@ -145,7 +272,8 @@ export function ladderForRun(rng, length) {
   // A run climbs the ladder: early bosses first, the Sultan always last.
   // Picks are spread across the roster and always unique, so a mode that
   // promises N bosses really fields N bosses.
-  const pool = BOSSES.slice(0, BOSSES.length - 1);
+  const pool = BOSSES.slice(0, BOSSES.length - 1)
+    .sort((a, b) => a.hp - b.hp);
   const picked = [];
   const slots = Math.max(1, length - 1);
   const step = pool.length / slots;
