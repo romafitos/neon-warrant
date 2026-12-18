@@ -1,0 +1,139 @@
+// comboRules.js - 6 combo families; one hand of played cards can fire
+// several at once, which is where the multiplier really climbs.
+import { suitCounts } from "./dataSuits.js";
+
+export const COMBOS = [
+  {
+    id: "pair", name: "PAIR OF WARRANTS", icon: "👥",
+    rule: "Two cards of the same rank",
+    multBonus: 1, bountyBonus: 10,
+    blurb: "Same number, double trouble.",
+  },
+  {
+    id: "trips", name: "TRIPLE STAMP", icon: "🔱",
+    rule: "Three cards of the same rank",
+    multBonus: 2, bountyBonus: 26,
+    blurb: "The office stamps it three times. It must be true.",
+  },
+  {
+    id: "flush", name: "NEON FLUSH", icon: "🌈",
+    rule: "Three cards of the same suit",
+    multBonus: 1, bountyBonus: 16,
+    blurb: "One colour, one shape, no mercy.",
+  },
+  {
+    id: "run", name: "ROOFTOP RUN", icon: "🪜",
+    rule: "Three ranks in a row",
+    multBonus: 1, bountyBonus: 16,
+    blurb: "Across the rooftops without touching the street.",
+  },
+  {
+    id: "full-circuit", name: "FULL CIRCUIT", icon: "🔌",
+    rule: "All four suits in one turn",
+    multBonus: 2, bountyBonus: 30,
+    blurb: "Volt, blood, chip and ghost: the whole grid lights up.",
+  },
+  {
+    id: "overclock", name: "OVERCLOCK", icon: "🚀",
+    rule: "Spend 6 or more energy in one turn",
+    multBonus: 2, bountyBonus: 24,
+    blurb: "Every fan in Jakarta spins a little faster.",
+  },
+];
+
+export function comboById(id) {
+  for (const combo of COMBOS) {
+    if (combo.id === id) return combo;
+  }
+  return COMBOS[0];
+}
+
+function rankCounts(cards) {
+  const counts = new Map();
+  for (const card of cards) {
+    counts.set(card.rank, (counts.get(card.rank) || 0) + 1);
+  }
+  return counts;
+}
+
+function hasPair(cards) {
+  for (const count of rankCounts(cards).values()) {
+    if (count >= 2) return true;
+  }
+  return false;
+}
+
+function hasTrips(cards) {
+  for (const count of rankCounts(cards).values()) {
+    if (count >= 3) return true;
+  }
+  return false;
+}
+
+function hasFlush(cards) {
+  const counts = suitCounts(cards);
+  return Object.values(counts).some((count) => count >= 3);
+}
+
+function hasRun(cards) {
+  const ranks = new Set(cards.map((card) => card.rank));
+  for (const rank of ranks) {
+    if (ranks.has(rank + 1) && ranks.has(rank + 2)) return true;
+  }
+  return false;
+}
+
+function hasFullCircuit(cards) {
+  const counts = suitCounts(cards);
+  return Object.values(counts).every((count) => count >= 1);
+}
+
+function hasOverclock(cards) {
+  const spent = cards.reduce((sum, card) => sum + card.cost, 0);
+  return spent >= 6;
+}
+
+const DETECTORS = {
+  pair: hasPair,
+  trips: hasTrips,
+  flush: hasFlush,
+  run: hasRun,
+  "full-circuit": hasFullCircuit,
+  overclock: hasOverclock,
+};
+
+// Returns the combos that newly complete when `playedThisTurn` is the set.
+// The caller passes the already-announced ids so each combo fires once.
+export function detectNewCombos(playedThisTurn, alreadyAnnounced) {
+  const fresh = [];
+  for (const combo of COMBOS) {
+    if (alreadyAnnounced.includes(combo.id)) continue;
+    if (DETECTORS[combo.id](playedThisTurn)) fresh.push(combo);
+  }
+  return fresh;
+}
+
+export function comboHints(handCards, playedThisTurn) {
+  // Friendly hints: what one more card could complete this turn.
+  const hints = [];
+  const combined = playedThisTurn.concat(handCards);
+  if (!hasPair(playedThisTurn) && hasPair(combined)) hints.push("a PAIR is in reach");
+  if (!hasFlush(playedThisTurn) && hasFlush(combined)) hints.push("a NEON FLUSH is in reach");
+  if (!hasRun(playedThisTurn) && hasRun(combined)) hints.push("a ROOFTOP RUN is in reach");
+  if (!hasFullCircuit(playedThisTurn) && hasFullCircuit(combined)) {
+    hints.push("the FULL CIRCUIT is in reach");
+  }
+  return hints;
+}
+
+export function previewComboScore(playedThisTurn) {
+  let multBonus = 0;
+  let bountyBonus = 0;
+  for (const combo of COMBOS) {
+    if (DETECTORS[combo.id](playedThisTurn)) {
+      multBonus += combo.multBonus;
+      bountyBonus += combo.bountyBonus;
+    }
+  }
+  return { multBonus, bountyBonus };
+}
