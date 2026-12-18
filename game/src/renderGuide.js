@@ -1,4 +1,4 @@
-// renderGuide.js - the how-to-play guide and the 48-card vault.
+// renderGuide.js - the how-to-play guide and the full card vault.
 import { escapeHtml, cardFaceHtml } from "./renderCards.js";
 import { SUITS } from "./dataSuits.js";
 import { CARDS } from "./dataCards.js";
@@ -42,9 +42,9 @@ export function guideScreenHtml() {
     + `<div class="how-grid">${suitGuideHtml()}</div>`
     + `<div class="how-grid">${intentGuideHtml()}</div>`
     + `<div class="how-grid">${comboGuideHtml()}</div>`
-    + `<h3 class="vault-suit">👹 THE 12 ROBOT BOSSES</h3>`
+    + `<h3 class="vault-suit">👹 THE ${BOSSES.length} ROBOT BOSSES</h3>`
     + bossRosterHtml()
-    + `<h3 class="vault-suit">🧲 THE 18 RELICS</h3>`
+    + `<h3 class="vault-suit">🧲 THE ${RELICS.length} RELICS</h3>`
     + relicRosterHtml()
     + `<div class="title-actions">`
     + `<button class="big-btn" data-action="to-modes">▶ START THE HUNT</button>`
@@ -55,11 +55,10 @@ export function guideScreenHtml() {
 
 export function vaultScreenHtml() {
   const sections = SUITS.map((suit) => {
-    const cards = CARDS.filter((card) => card.suit === suit.id)
-      .map((card) => cardFaceHtml(card, {}))
-      .join("");
+    const suitCards = CARDS.filter((card) => card.suit === suit.id);
+    const cards = suitCards.map((card) => cardFaceHtml(card, {})).join("");
     return `<h3 class="vault-suit" style="color:${suit.color}">${suit.glyph} ${suit.name}`
-      + ` — ${escapeHtml(suit.role)} (12 cards)</h3>`
+      + ` — ${escapeHtml(suit.role)} (${suitCards.length} cards)</h3>`
       + `<div class="vault-grid">${cards}</div>`;
   }).join("");
   return `<div class="screen"><div class="table-bg"></div>`

@@ -4,7 +4,8 @@ import { MODES, dangerPips } from "./dataContracts.js";
 import { CARDS } from "./dataCards.js";
 import { BOSSES } from "./dataBosses.js";
 import { CONTRACTS } from "./dataContracts.js";
-import { RELICS } from "./dataRelics.js";
+import { RELICS, EVENTS } from "./dataRelics.js";
+import { ACHIEVEMENTS } from "./dataAchievements.js";
 import { COMBOS } from "./comboRules.js";
 import { contractProgress, finalGrade } from "./progression.js";
 import { achievementStripHtml } from "./dataAchievements.js";
@@ -18,6 +19,8 @@ export function countStripHtml() {
     [`${RELICS.length}`, "relics"],
     [`${COMBOS.length}`, "combo families"],
     [`${MODES.length}`, "modes"],
+    [`${ACHIEVEMENTS.length}`, "medals"],
+    [`${EVENTS.length}`, "rooftop events"],
   ];
   return `<div class="count-strip">` + chips.map(
     ([count, label]) => `<span class="count-chip"><b>${count}</b> ${label}</span>`,
@@ -67,8 +70,8 @@ export function modeScreenHtml() {
     + `<div class="mode-row">${cards}</div>`
     + `<div class="how-grid">`
     + `<div class="how-card"><h3>🎴 THE DECK</h3><p>You start with 20 warrant cards, five per suit, and draft stronger ones after every boss.</p></div>`
-    + `<div class="how-card"><h3>🧲 RELICS</h3><p>18 bolt-on upgrades bend the rules: extra energy, bust insurance, a loaded multiplier.</p></div>`
-    + `<div class="how-card"><h3>📜 CONTRACTS</h3><p>Next you pick one of 24 side contracts. Finish it during the run for a fat bonus.</p></div>`
+    + `<div class="how-card"><h3>🧲 RELICS</h3><p>${RELICS.length} bolt-on upgrades bend the rules: extra energy, bust insurance, a loaded multiplier.</p></div>`
+    + `<div class="how-card"><h3>📜 CONTRACTS</h3><p>Next you pick one of ${CONTRACTS.length} side contracts. Finish it during the run for a fat bonus.</p></div>`
     + `</div></div></div>`;
 }
 

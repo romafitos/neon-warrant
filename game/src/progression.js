@@ -21,6 +21,8 @@ export function freshStats() {
     ghostShield: 0,
     combos: {},
     suitPlays: { volt: 0, blood: 0, chip: 0, ghost: 0 },
+    suitDamage: { volt: 0, blood: 0, chip: 0, ghost: 0 },
+    suitShield: { volt: 0, blood: 0, chip: 0, ghost: 0 },
     battlesWon: 0,
     flawlessWins: 0,
     healthyWins: 0,
@@ -121,11 +123,15 @@ export function contractProgress(run) {
     case "shield-total": value = stats.shieldGained; break;
     case "cards-played": value = stats.cardsPlayed; break;
     case "bank-total": value = stats.bankTotal; break;
-    case "suit-damage": value = stats.voltDamage; break;
-    case "suit-shield": value = stats.ghostShield; break;
+    case "suit-damage": value = stats.suitDamage[contract.suit] || 0; break;
+    case "suit-shield": value = stats.suitShield[contract.suit] || 0; break;
     case "pushes": value = stats.pushes; break;
     case "close-win": value = stats.closeWins; break;
     case "win-run": value = run.victory ? 1 : 0; break;
+    case "damage-total": value = stats.damageDealt; break;
+    case "bosses-won": value = stats.battlesWon; break;
+    case "relics-owned": value = run.relics.length; break;
+    case "score-total": value = run.score; break;
     default: value = 0;
   }
   return { value, target: contract.target, done: value >= contract.target };

@@ -1,43 +1,67 @@
-// comboRules.js - 6 combo families; one hand of played cards can fire
+// comboRules.js - 10 combo families; one hand of played cards can fire
 // several at once, which is where the multiplier really climbs.
 import { suitCounts } from "./dataSuits.js";
 
 export const COMBOS = [
   {
-    id: "pair", name: "PAIR OF WARRANTS", icon: "👥",
+    id: "pair", short: "PAIR", name: "PAIR OF WARRANTS", icon: "👥",
     rule: "Two cards of the same rank",
     multBonus: 1, bountyBonus: 10,
     blurb: "Same number, double trouble.",
   },
   {
-    id: "trips", name: "TRIPLE STAMP", icon: "🔱",
+    id: "trips", short: "TRIPS", name: "TRIPLE STAMP", icon: "🔱",
     rule: "Three cards of the same rank",
     multBonus: 2, bountyBonus: 26,
     blurb: "The office stamps it three times. It must be true.",
   },
   {
-    id: "flush", name: "NEON FLUSH", icon: "🌈",
+    id: "flush", short: "FLUSH", name: "NEON FLUSH", icon: "🌈",
     rule: "Three cards of the same suit",
     multBonus: 1, bountyBonus: 16,
     blurb: "One colour, one shape, no mercy.",
   },
   {
-    id: "run", name: "ROOFTOP RUN", icon: "🪜",
+    id: "run", short: "RUN x3", name: "ROOFTOP RUN", icon: "🪜",
     rule: "Three ranks in a row",
     multBonus: 1, bountyBonus: 16,
     blurb: "Across the rooftops without touching the street.",
   },
   {
-    id: "full-circuit", name: "FULL CIRCUIT", icon: "🔌",
+    id: "full-circuit", short: "CIRCUIT", name: "FULL CIRCUIT", icon: "🔌",
     rule: "All four suits in one turn",
     multBonus: 2, bountyBonus: 30,
     blurb: "Volt, blood, chip and ghost: the whole grid lights up.",
   },
   {
-    id: "overclock", name: "OVERCLOCK", icon: "🚀",
+    id: "overclock", short: "OVERCLOCK", name: "OVERCLOCK", icon: "🚀",
     rule: "Spend 6 or more energy in one turn",
     multBonus: 2, bountyBonus: 24,
     blurb: "Every fan in Jakarta spins a little faster.",
+  },
+  {
+    id: "quad", short: "QUAD", name: "QUAD WARRANT", icon: "4️⃣",
+    rule: "Four cards of the same rank",
+    multBonus: 3, bountyBonus: 60,
+    blurb: "Four stamps, four suits, one very nervous boss.",
+  },
+  {
+    id: "two-pair", short: "2-PAIR", name: "TWO-PAIR TRAP", icon: "👯",
+    rule: "Two different pairs in one turn",
+    multBonus: 2, bountyBonus: 34,
+    blurb: "Double trouble, twice over, no escape hatch.",
+  },
+  {
+    id: "grand-run", short: "RUN x4", name: "GRAND RUN", icon: "🌉",
+    rule: "Four ranks in a row",
+    multBonus: 2, bountyBonus: 40,
+    blurb: "Four rooftops, one leap, zero street contact.",
+  },
+  {
+    id: "royal-court", short: "COURT", name: "ROYAL COURT", icon: "♟️",
+    rule: "Jack, Queen and King in one turn",
+    multBonus: 3, bountyBonus: 55,
+    blurb: "The whole court signs your warrant in gold ink.",
   },
 ];
 
@@ -93,6 +117,36 @@ function hasOverclock(cards) {
   return spent >= 6;
 }
 
+function hasQuad(cards) {
+  for (const count of rankCounts(cards).values()) {
+    if (count >= 4) return true;
+  }
+  return false;
+}
+
+function hasTwoPair(cards) {
+  let pairs = 0;
+  for (const count of rankCounts(cards).values()) {
+    if (count >= 2) pairs += 1;
+  }
+  return pairs >= 2;
+}
+
+function hasGrandRun(cards) {
+  const ranks = new Set(cards.map((card) => card.rank));
+  for (const rank of ranks) {
+    if (ranks.has(rank + 1) && ranks.has(rank + 2) && ranks.has(rank + 3)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function hasRoyalCourt(cards) {
+  const ranks = new Set(cards.map((card) => card.rank));
+  return ranks.has(11) && ranks.has(12) && ranks.has(13);
+}
+
 const DETECTORS = {
   pair: hasPair,
   trips: hasTrips,
@@ -100,6 +154,10 @@ const DETECTORS = {
   run: hasRun,
   "full-circuit": hasFullCircuit,
   overclock: hasOverclock,
+  quad: hasQuad,
+  "two-pair": hasTwoPair,
+  "grand-run": hasGrandRun,
+  "royal-court": hasRoyalCourt,
 };
 
 // Returns the combos that newly complete when `playedThisTurn` is the set.
@@ -114,14 +172,15 @@ export function detectNewCombos(playedThisTurn, alreadyAnnounced) {
 }
 
 export function comboHints(handCards, playedThisTurn) {
-  // Friendly hints: what one more card could complete this turn.
+  // Friendly hints: what the cards still in hand could complete this turn.
   const hints = [];
   const combined = playedThisTurn.concat(handCards);
-  if (!hasPair(playedThisTurn) && hasPair(combined)) hints.push("a PAIR is in reach");
-  if (!hasFlush(playedThisTurn) && hasFlush(combined)) hints.push("a NEON FLUSH is in reach");
-  if (!hasRun(playedThisTurn) && hasRun(combined)) hints.push("a ROOFTOP RUN is in reach");
-  if (!hasFullCircuit(playedThisTurn) && hasFullCircuit(combined)) {
-    hints.push("the FULL CIRCUIT is in reach");
+  for (const combo of COMBOS) {
+    if (DETECTORS[combo.id](playedThisTurn)) continue;
+    if (DETECTORS[combo.id](combined)) {
+      hints.push(`the ${combo.name} is in reach`);
+    }
+    if (hints.length >= 3) break;
   }
   return hints;
 }

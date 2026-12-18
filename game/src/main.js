@@ -20,7 +20,7 @@ import { guideScreenHtml, vaultScreenHtml } from "./renderGuide.js";
 import { recordRun } from "./saveScore.js";
 import { finalGrade } from "./progression.js";
 import { tauntFor, postcardFor } from "./dataFlavor.js";
-import { EVENTS } from "./dataRelics.js";
+import { EVENTS, relicById } from "./dataRelics.js";
 import { sfx, setMuted, isMuted, startMusic } from "./soundSynth.js";
 import { bindKeyboard, watchResize } from "./inputKeys.js";
 
@@ -249,20 +249,21 @@ function setupCoverShot() {
   run.stage = 3;
   run.score = 1240;
   run.hp = 58;
+  // Two battery relics + the aegis: 6 energy a turn, shield from the start,
+  // so the arranged turn still shows energy left after the big play.
+  run.relics = [relicById("r02"), relicById("r19"), relicById("r03")];
   run.battle = createBattle(run, currentBoss(run));
   const battle = run.battle;
   battle.turn = 4;
   battle.hand = ["volt-5", "blood-5", "chip-5", "ghost-5", "volt-9", "chip-k"]
     .map((id) => cardById(id));
-  battle.energy = 4;
-  battle.shield = 6;
-  // Play the four 5s: PAIR + TRIPLE STAMP + FULL CIRCUIT in one turn.
+  // Play the four 5s: PAIR + TRIPLE STAMP + QUAD WARRANT + FULL CIRCUIT.
   playCard(run, battle, 0);
   playCard(run, battle, 0);
   playCard(run, battle, 0);
   playCard(run, battle, 0);
-  battle.hand.push(cardById("volt-q"), cardById("ghost-j"));
-  battle.log = "Four 5s, four suits: FULL CIRCUIT! Bank x6 or push your luck?";
+  battle.hand.push(cardById("volt-q"), cardById("ghost-j"), cardById("blood-q"));
+  battle.log = "Four 5s, four suits: QUAD + FULL CIRCUIT! Bank the pot or push?";
   game.screen = "battle";
   render();
 }
@@ -280,6 +281,10 @@ function setupWinShot() {
   run.stats.pushes = 6;
   run.stats.busts = 1;
   run.stats.healed = 31;
+  run.stats.damageDealt = 720;
+  run.stats.bankTotal = 4200;
+  run.stats.bestBankMult = 7;
+  run.stats.combos = { pair: 4, trips: 2, quad: 1, flush: 2, overclock: 1, "full-circuit": 1 };
   run.contractDone = true;
   run.contractPaid = run.contract.reward;
   game.screen = "result";

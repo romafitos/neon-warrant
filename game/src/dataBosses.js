@@ -1,4 +1,4 @@
-// dataBosses.js - 12 robot bosses across neon Jakarta, weakest to worst.
+// dataBosses.js - 18 robot bosses across neon Jakarta, weakest to worst.
 // pattern: the intent cycle the player can read and counter. phaseAt: the
 // health fraction where the boss enrages and its pattern tightens.
 export const BOSSES = [
@@ -8,6 +8,13 @@ export const BOSSES = [
     pattern: ["attack", "attack", "jam"], phaseAt: 0.4,
     quip: "Meter running, hunter. So is your luck.",
     weakness: "ghost", rewardTier: 1,
+  },
+  {
+    id: "kemang-kiosk", name: "KEMANG KIOSK", title: "sells umbrellas, buys souls",
+    district: "Kemang", hp: 66, attack: 12, bounty: 68, tier: 1,
+    pattern: ["jam", "attack"], phaseAt: 0.4,
+    quip: "Rain or shine, hunter, you pay retail.",
+    weakness: "chip", rewardTier: 1,
   },
   {
     id: "ojek-oracle", name: "OJEK ORACLE", title: "knows every shortcut",
@@ -24,11 +31,25 @@ export const BOSSES = [
     weakness: "blood", rewardTier: 1,
   },
   {
+    id: "menteng-mannequin", name: "MENTENG MANNEQUIN", title: "tailored in chrome and spite",
+    district: "Menteng", hp: 84, attack: 14, bounty: 100, tier: 1,
+    pattern: ["drain", "jam", "attack"], phaseAt: 0.45,
+    quip: "This season, hunter, you are out of fashion.",
+    weakness: "blood", rewardTier: 1,
+  },
+  {
     id: "kopaja-king", name: "KOPAJA KING", title: "last bus to nowhere",
     district: "Cawang", hp: 90, attack: 14, bounty: 110, tier: 2,
     pattern: ["attack", "charge", "attack"], phaseAt: 0.45,
     quip: "Exact change only. Your life is not exact.",
     weakness: "volt", rewardTier: 1,
+  },
+  {
+    id: "glodok-golem", name: "GLODOK GOLEM", title: "built from unsold electronics",
+    district: "Glodok", hp: 96, attack: 14, bounty: 122, tier: 2,
+    pattern: ["charge", "attack", "jam"], phaseAt: 0.45,
+    quip: "Warranty void. Hunter void. Everything void.",
+    weakness: "volt", rewardTier: 2,
   },
   {
     id: "satpam-saint", name: "SATPAM SAINT", title: "the gate is closed forever",
@@ -45,6 +66,13 @@ export const BOSSES = [
     weakness: "chip", rewardTier: 2,
   },
   {
+    id: "ancol-animatronic", name: "ANCOL ANIMATRONIC", title: "the theme park remembers you",
+    district: "Ancol", hp: 118, attack: 16, bounty: 178, tier: 2,
+    pattern: ["attack", "drain", "charge"], phaseAt: 0.5,
+    quip: "The Ferris wheel turns. So does the knife.",
+    weakness: "ghost", rewardTier: 2,
+  },
+  {
     id: "monas-mourner", name: "MONAS MOURNER", title: "weeps neon over the square",
     district: "Merdeka Square", hp: 125, attack: 16, bounty: 195, tier: 2,
     pattern: ["charge", "attack", "drain", "attack"], phaseAt: 0.5,
@@ -59,6 +87,13 @@ export const BOSSES = [
     weakness: "blood", rewardTier: 2,
   },
   {
+    id: "ragunan-rhino", name: "RAGUNAN RHINO", title: "two tons of ticketed fury",
+    district: "Ragunan", hp: 143, attack: 18, bounty: 255, tier: 3,
+    pattern: ["charge", "charge", "attack", "drain"], phaseAt: 0.55,
+    quip: "No feeding the exhibits. I feed on hunters.",
+    weakness: "volt", rewardTier: 3,
+  },
+  {
     id: "senayan-siren", name: "SENAYAN SIREN", title: "sings in shopping-mall reverb",
     district: "Senayan", hp: 151, attack: 18, bounty: 280, tier: 3,
     pattern: ["jam", "attack", "jam", "charge"], phaseAt: 0.55,
@@ -71,6 +106,13 @@ export const BOSSES = [
     pattern: ["charge", "attack", "attack", "charge"], phaseAt: 0.55,
     quip: "Balance insufficient. Hunter insufficient.",
     weakness: "volt", rewardTier: 3,
+  },
+  {
+    id: "scbd-specter", name: "SCBD SPECTER", title: "haunts the skybridge boardrooms",
+    district: "SCBD", hp: 178, attack: 20, bounty: 380, tier: 3,
+    pattern: ["jam", "charge", "drain", "attack", "charge"], phaseAt: 0.6,
+    quip: "Your warrant has been downsized, hunter.",
+    weakness: "chip", rewardTier: 3,
   },
   {
     id: "kota-tua-kaiser", name: "KOTA TUA KAISER", title: "colonial chrome, modern cruelty",
@@ -101,15 +143,19 @@ export function bossesOfTier(tier) {
 
 export function ladderForRun(rng, length) {
   // A run climbs the ladder: early bosses first, the Sultan always last.
+  // Picks are spread across the roster and always unique, so a mode that
+  // promises N bosses really fields N bosses.
   const pool = BOSSES.slice(0, BOSSES.length - 1);
   const picked = [];
-  const step = pool.length / Math.max(1, length - 1);
-  for (let i = 0; i < length - 1; i += 1) {
-    const base = Math.floor(i * step);
+  const slots = Math.max(1, length - 1);
+  const step = pool.length / slots;
+  for (let i = 0; i < slots; i += 1) {
+    const base = Math.min(pool.length - 1, Math.floor(i * step));
     const jitter = Math.floor(rng() * 2);
-    let boss = pool[Math.min(pool.length - 1, base + jitter)];
-    if (picked.includes(boss)) boss = pool[Math.min(pool.length - 1, base)];
-    if (!picked.includes(boss)) picked.push(boss);
+    let index = Math.min(pool.length - 1, base + jitter);
+    while (picked.includes(pool[index]) && index < pool.length - 1) index += 1;
+    while (picked.includes(pool[index]) && index > 0) index -= 1;
+    if (!picked.includes(pool[index])) picked.push(pool[index]);
   }
   picked.push(BOSSES[BOSSES.length - 1]);
   return picked;

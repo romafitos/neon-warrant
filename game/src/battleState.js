@@ -5,10 +5,13 @@ import { nextIntent, isCountered, resolveIntent, enrageCheck } from "./enemyInte
 import {
   createPot, addPending, raiseMultiplier, bankPot, pushPot, bustCheck,
 } from "./riskBank.js";
-import { relicValue, hasRelic } from "./dataRelics.js";
+import { relicValue } from "./dataRelics.js";
 
 export function createBattle(run, boss) {
-  const startMult = hasRelic(run.relics, "start-mult") ? 2 : 1;
+  const startMult = Math.max(
+    1, ...run.relics.filter((relic) => relic.kind === "start-mult")
+      .map((relic) => relic.value),
+  );
   const battle = {
     boss,
     bossHp: boss.hp,
@@ -35,8 +38,9 @@ export function createBattle(run, boss) {
     over: false,
     won: false,
   };
-  if (hasRelic(run.relics, "battle-heal")) {
-    run.hp = Math.min(run.maxHp, run.hp + 5);
+  const battleHeal = relicValue(run.relics, "battle-heal", 0);
+  if (battleHeal > 0) {
+    run.hp = Math.min(run.maxHp, run.hp + battleHeal);
   }
   startTurn(run, battle, true);
   return battle;
@@ -118,8 +122,14 @@ export function playCard(run, battle, index) {
   run.stats.damageDealt += damage;
   run.stats.shieldGained += shield;
   run.stats.healed += heal;
+  run.stats.suitDamage[card.suit] += damage;
+  run.stats.suitShield[card.suit] += shield;
   if (card.suit === "volt") run.stats.voltDamage += damage;
   if (card.suit === "ghost") run.stats.ghostShield += shield;
+  run.stats.maxEnergyTurn = Math.max(
+    run.stats.maxEnergyTurn,
+    battle.playedThisTurn.reduce((sum, played) => sum + played.cost, 0),
+  );
   run.stats.pendingPeak = Math.max(run.stats.pendingPeak, battle.pot.pending);
 
   const freshCombos = detectNewCombos(battle.playedThisTurn, battle.announcedCombos);
@@ -182,10 +192,11 @@ export function endTurn(run, battle, push) {
     report.pushed = true;
     run.stats.pushes += 1;
     report.notes.push(`PUSH! Multiplier x${battle.pot.multiplier}. The pot rides another turn.`);
-    if (hasRelic(run.relics, "push-draw")) {
-      const drawn = run.deck.drawMany(2).map((id) => cardById(id));
+    const pushDraw = relicValue(run.relics, "push-draw", 0);
+    if (pushDraw > 0) {
+      const drawn = run.deck.drawMany(pushDraw).map((id) => cardById(id));
       for (const card of drawn) battle.hand.push(card);
-      report.notes.push("Bajaj Dice: drew 2 cards for the push.");
+      report.notes.push(`Push relics: drew ${drawn.length} cards for the push.`);
     }
     if (pushed.atCap) report.notes.push("Multiplier is at the cap — bank it!");
   }
@@ -195,9 +206,10 @@ export function endTurn(run, battle, push) {
   if (countered) {
     battle.counters += 1;
     run.stats.counters += 1;
-    if (hasRelic(run.relics, "counter-damage")) {
-      battle.bossHp = Math.max(0, battle.bossHp - 6);
-      report.notes.push("Intent Scanner zaps the boss for 6.");
+    const counterDamage = relicValue(run.relics, "counter-damage", 0);
+    if (counterDamage > 0) {
+      battle.bossHp = Math.max(0, battle.bossHp - counterDamage);
+      report.notes.push(`Counter relics zap the boss for ${counterDamage}.`);
     }
   }
   const move = resolveIntent(battle.intent, countered, battle.chargedBlast);
@@ -217,7 +229,10 @@ export function endTurn(run, battle, push) {
   battle.damageTaken += through;
   report.damageTaken = through;
 
-  const keep = hasRelic(run.relics, "bust-keep") ? 0.5 : 0;
+  const keep = Math.max(
+    0, ...run.relics.filter((relic) => relic.kind === "bust-keep")
+      .map((relic) => relic.value),
+  );
   report.bustLost = bustCheck(battle.pot, through, keep);
   if (report.bustLost > 0) {
     report.notes.push(`BUST! The heavy hit scatters ${report.bustLost} pending bounty.`);

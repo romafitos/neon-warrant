@@ -17,18 +17,26 @@ export function cardFaceHtml(card, options) {
   if (opts.playable) classes.push("playable");
   if (opts.unplayable) classes.push("unplayable");
   if (opts.counterGlow) classes.push("counter-glow");
+  if (opts.extraClass) classes.push(opts.extraClass);
   const delay = opts.delayMs ? ` style="animation-delay:${opts.delayMs}ms"` : "";
-  const keyBadge = opts.keyLabel ? `<span class="card-key">${opts.keyLabel}</span>` : "";
+  const keyBadge = opts.keyLabel
+    ? `<span class="card-key">${opts.keyLabel}</span>` : "";
   const tag = opts.asButton ? "button" : "div";
   const dataAttr = opts.index !== undefined ? ` data-hand-index="${opts.index}"` : "";
   const label = `${card.label} of ${suit.name}, ${card.name}, cost ${card.cost}, ${card.text}`;
+  // One tidy badge row: power always, then shield / heal / draw
+  // only when the card really has them, so nothing overlaps the effect text.
+  const badges = [`<span class="badge badge-power">⚔ ${card.power}</span>`];
+  if (card.shield > 0) badges.push(`<span class="badge badge-shield">🛡 ${card.shield}</span>`);
+  if (card.heal > 0) badges.push(`<span class="badge badge-heal">♥ ${card.heal}</span>`);
+  if (card.draw > 0) badges.push(`<span class="badge badge-draw">🃏 ${card.draw}</span>`);
   return `<${tag} class="${classes.join(" ")}"${delay}${dataAttr} aria-label="${escapeHtml(label)}">`
-    + `<span class="card-top"><span class="card-rank">${card.label}</span>`
+    + `<span class="card-top"><span class="card-rank">${card.label}</span>${keyBadge}`
     + `<span class="card-cost" title="energy cost">${card.cost}</span></span>`
     + `<span class="card-suit" title="${suit.name}">${suit.glyph}</span>`
     + `<span class="card-name">${escapeHtml(card.name)}</span>`
     + `<span class="card-effect">${escapeHtml(card.text)}</span>`
-    + `<span class="card-power">⚔ ${card.power}</span>${keyBadge}`
+    + `<span class="card-badges">${badges.join("")}</span>`
     + `</${tag}>`;
 }
 
@@ -39,13 +47,19 @@ export function cardBackHtml(extraClass) {
     + `</div>`;
 }
 
-export function enemyHandHtml(count) {
+export function enemyHandHtml(count, telegraphCard) {
+  // The boss shows one card face-up (its telegraphed threat, suit-coloured
+  // like every card) and keeps the rest face-down.
   let cards = "";
-  for (let i = 0; i < count; i += 1) {
+  if (telegraphCard) {
+    cards += cardFaceHtml(telegraphCard, { extraClass: "mini-card telegraph" });
+  }
+  for (let i = telegraphCard ? 1 : 0; i < count; i += 1) {
     cards += cardBackHtml("mini-card");
   }
+  const shown = telegraphCard ? " · 1 SHOWN" : "";
   return `<div><div class="enemy-hand">${cards}</div>`
-    + `<div class="enemy-hand-label">BOSS HAND · ${count} CARDS</div></div>`;
+    + `<div class="enemy-hand-label">BOSS HAND · ${count} CARDS${shown}</div></div>`;
 }
 
 export function handHtml(battle, energy) {
@@ -69,6 +83,7 @@ export function playedRowHtml(battle) {
   }
   return battle.playedThisTurn.map((card, index) => cardFaceHtml(card, {
     delayMs: index * 40,
+    extraClass: "played-card",
   })).join("");
 }
 
@@ -90,10 +105,12 @@ export function energyOrbsHtml(energy, maxEnergy) {
 export function ladderHtml(run) {
   const dots = run.ladder.map((boss, index) => {
     let cls = "ladder-dot";
-    if (index < run.stage) cls += " done";
-    if (index === run.stage) cls += " now";
-    const mark = index < run.stage ? "✓" : String(index + 1);
-    return `<span class="${cls}" title="${escapeHtml(boss.name)}">${mark}</span>`;
+    const cleared = run.victory || index < run.stage;
+    if (cleared) cls += " done";
+    if (!run.victory && index === run.stage) cls += " now";
+    const isFinal = index === run.ladder.length - 1;
+    const mark = cleared ? "✓" : isFinal ? "👑" : String(index + 1);
+    return `<span class="${cls}" title="${escapeHtml(boss.name)} · ${escapeHtml(boss.district)}">${mark}</span>`;
   }).join("");
   return `<div class="ladder-strip">${dots}</div>`;
 }

@@ -5,7 +5,8 @@ import {
   lifeBarHtml, energyOrbsHtml, ladderHtml,
 } from "./renderCards.js";
 import { bankValue, riskLabel, pushAdvice } from "./riskBank.js";
-import { comboHints } from "./comboRules.js";
+import { COMBOS, comboById, comboHints } from "./comboRules.js";
+import { cardsOfSuit } from "./dataCards.js";
 import { contractProgress } from "./progression.js";
 import { coachHtml } from "./tutorialCoach.js";
 
@@ -25,6 +26,8 @@ function enemyZoneHtml(run, battle) {
   const boss = battle.boss;
   const intent = battle.intent;
   const enemyCards = 3 + (battle.turn % 3);
+  const threatPool = cardsOfSuit(boss.weakness);
+  const telegraph = threatPool[(battle.turn * 3 + run.stage) % threatPool.length];
   return `<div class="enemy-zone">`
     + `<img class="boss-portrait" src="assets/boss.jpg" alt="${escapeHtml(boss.name)}">`
     + `<div class="boss-info">`
@@ -36,19 +39,41 @@ function enemyZoneHtml(run, battle) {
     + `<div class="intent-main">NEXT: ${intent.verb} — ${escapeHtml(intent.text)}</div>`
     + `<div class="intent-counter">Counter: ${escapeHtml(intent.counterText)}</div>`
     + `</div></div></div>`
-    + enemyHandHtml(enemyCards)
+    + enemyHandHtml(enemyCards, telegraph)
     + `</div>`;
 }
 
+function comboStripHtml(battle) {
+  // The whole combo ladder in one strip: fired combos light up gold, the
+  // rest stay dim, so the depth of the system is visible at a glance.
+  const chips = COMBOS.map((combo) => {
+    const fired = battle.announcedCombos.includes(combo.id);
+    const cls = fired ? "combo-chip fired" : "combo-chip";
+    return `<span class="${cls}" title="${escapeHtml(combo.name)}: ${escapeHtml(combo.rule)}">`
+      + `${combo.icon} ${combo.short}</span>`;
+  }).join("");
+  return `<div class="combo-strip"><span class="combo-strip-label">COMBOS</span>${chips}</div>`;
+}
+
+function firedChipsHtml(battle) {
+  if (battle.announcedCombos.length === 0) return "";
+  const chips = battle.announcedCombos.map((id) => {
+    const combo = comboById(id);
+    return `<span class="fired-chip">${combo.icon} ${combo.name} `
+      + `<small>+${combo.multBonus}x</small></span>`;
+  }).join("");
+  return `<div class="fired-row">${chips}`
+    + `<span class="fired-mult">MULTIPLIER x${battle.pot.multiplier}</span></div>`;
+}
+
 function midZoneHtml(run, battle) {
-  const banner = battle.lastCombo
-    ? `<div class="combo-banner">${battle.lastCombo.icon} ${battle.lastCombo.name} <small>x${battle.pot.multiplier}</small></div>`
-    : "";
   const hints = comboHints(battle.hand, battle.playedThisTurn);
-  const hintText = hints.length > 0 && !battle.lastCombo
+  const hintText = hints.length > 0 && battle.announcedCombos.length === 0
     ? ` · Hint: ${hints.join(", ")}`
     : "";
-  return `<div class="mid-zone">${banner}`
+  return `<div class="mid-zone">`
+    + comboStripHtml(battle)
+    + firedChipsHtml(battle)
     + `<div class="played-row">${playedRowHtml(battle)}</div>`
     + `<div class="turn-log">${escapeHtml(battle.log)}${escapeHtml(hintText)}</div>`
     + coachHtml(run, battle, escapeHtml)

@@ -11,15 +11,19 @@ and dare the bust.
 
 ## The game in numbers
 
-- **48 warrant cards** in 4 suits told apart by colour and shape:
-  VOLT ⚡ bursts, BLOOD ♥ heals, CHIP ◆ pays, GHOST ♠ shields.
-- **12 robot bosses** from the Bajaj Bandit to the Neon Sultan, each with
+- **96 warrant cards** in 4 suits told apart by colour and shape:
+  VOLT ⚡ bursts, BLOOD ♥ heals, CHIP ◆ pays, GHOST ♠ shields — two full
+  sets of ranks 2–K per suit, each card a different effect mix.
+- **18 robot bosses** from the Bajaj Bandit to the Neon Sultan, each with
   a readable intent cycle (ATTACK / CHARGE / DRAIN / JAM) that the
-  matching suit counters.
-- **6 combo families** — pair, triple stamp, neon flush, rooftop run,
-  full circuit, overclock — that can stack in a single turn.
-- **24 contracts**, **18 relics**, **3 modes** (Bounty Hunt, Neon Duel,
-  Jackpot Run) and a bank-or-bust pot that a heavy hit can scatter.
+  matching suit counters, plus one face-up telegraphed card in its hand.
+- **10 combo families** — pair, triple stamp, quad warrant, two-pair
+  trap, neon flush, rooftop run, grand run, royal court, full circuit,
+  overclock — that can stack in a single turn.
+- **40 contracts**, **30 relics**, **5 modes** (Bounty Hunt, Neon Duel,
+  Jackpot Run, Sudden Death, Marathon Rain), **32 medals** and
+  **20 rooftop events**, around a bank-or-bust pot that a heavy hit can
+  scatter.
 
 ## How to play
 

@@ -1,4 +1,4 @@
-// dataRelics.js - 18 relics (run-long upgrades) and 12 rooftop events.
+// dataRelics.js - 30 relics (run-long upgrades) and 20 rooftop events.
 export const RELICS = [
   { id: "r01", icon: "🧲", name: "Warrant Magnet", text: "Every card earns +2 pending bounty.", kind: "bounty-plus", value: 2 },
   { id: "r02", icon: "🔋", name: "Spare Battery", text: "+1 energy every turn.", kind: "energy-plus", value: 1 },
@@ -18,6 +18,18 @@ export const RELICS = [
   { id: "r16", icon: "🎲", name: "Bajaj Dice", text: "Pushing the multiplier also draws 2.", kind: "push-draw", value: 2 },
   { id: "r17", icon: "💰", name: "Bounty Broker", text: "Boss bounties pay +40 percent.", kind: "boss-bounty", value: 1.4 },
   { id: "r18", icon: "👑", name: "Sultan's IOU", text: "Start each battle at multiplier x2.", kind: "start-mult", value: 2 },
+  { id: "r19", icon: "🪫", name: "Twin Battery", text: "+1 energy every turn.", kind: "energy-plus", value: 1 },
+  { id: "r20", icon: "📒", name: "Warrant Ledger", text: "Every card earns +3 pending bounty.", kind: "bounty-plus", value: 3 },
+  { id: "r21", icon: "☂️", name: "Monsoon Aegis", text: "Start each battle with 16 shield.", kind: "start-shield", value: 16 },
+  { id: "r22", icon: "🦾", name: "Chrome Ribcage", text: "+20 maximum health, heal 20 now.", kind: "max-hp", value: 20 },
+  { id: "r23", icon: "🩸", name: "Siphon Fangs", text: "BLOOD cards deal +3 damage.", kind: "suit-power", suit: "blood", value: 3 },
+  { id: "r24", icon: "🌩️", name: "Static Armour", text: "VOLT cards give +3 shield.", kind: "suit-shield", suit: "volt", value: 3 },
+  { id: "r25", icon: "👻", name: "Phantom Broker", text: "GHOST cards earn 1.5x bounty.", kind: "suit-bounty", suit: "ghost", value: 1.5 },
+  { id: "r26", icon: "🎇", name: "Jackpot Fuse", text: "Combos raise the multiplier by +1 extra.", kind: "combo-mult", value: 1 },
+  { id: "r27", icon: "🍜", name: "Warung Credit", text: "Banking also heals 9 health.", kind: "bank-heal", value: 9 },
+  { id: "r28", icon: "📡", name: "Trap Antenna", text: "Countering an intent deals 10 back.", kind: "counter-damage", value: 10 },
+  { id: "r29", icon: "🌅", name: "Dawn Patch", text: "Heal 9 at the start of each battle.", kind: "battle-heal", value: 9 },
+  { id: "r30", icon: "✒️", name: "Sultan's Signature", text: "Start each battle at multiplier x3.", kind: "start-mult", value: 3 },
 ];
 
 export const EVENTS = [
@@ -33,6 +45,14 @@ export const EVENTS = [
   { id: "e10", icon: "🎺", name: "Street Trumpet", text: "A busker below plays the hunter's theme. Badly. With feeling." },
   { id: "e11", icon: "🧋", name: "Iced Tea Truce", text: "Both sides sip. The ice cubes sound like tiny dice." },
   { id: "e12", icon: "🌕", name: "Copper Moon", text: "The moon over Monas turns the colour of an old coin." },
+  { id: "e13", icon: "🌊", name: "Ancol Tide", text: "The harbour slaps the seawall in time with the dealing." },
+  { id: "e14", icon: "🦏", name: "Ragunan Roar", text: "Something huge objects to the score from across the river." },
+  { id: "e15", icon: "🏮", name: "Glodok Lanterns", text: "Paper lanterns sway over the electronics stalls below." },
+  { id: "e16", icon: "☕", name: "Menteng Espresso", text: "A courier drone drops coffee strong enough to file a warrant." },
+  { id: "e17", icon: "🛍️", name: "Kemang Night Market", text: "Bargain hunters circle below, hunting smaller prey." },
+  { id: "e18", icon: "🏙️", name: "SCBD Skybridge", text: "Glass bridges hum between towers that never sleep." },
+  { id: "e19", icon: "🚦", name: "Traffic Oracle", text: "Every light on the avenue turns green for exactly one card." },
+  { id: "e20", icon: "🎤", name: "Karaoke Truce", text: "A rooftop karaoke machine declares both sides winners. Briefly." },
 ];
 
 export function relicById(id) {

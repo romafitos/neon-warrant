@@ -54,6 +54,12 @@ export const DISTRICT_POSTCARDS = [
   { district: "Inner Ring Road", line: "Toll gates tolling like church bells." },
   { district: "Kota Tua", line: "Three centuries of ghosts playing cards." },
   { district: "Rooftop of Rooftops", line: "Above the weather. Below nobody." },
+  { district: "Kemang", line: "Night markets and umbrella sellers in the rain." },
+  { district: "Menteng", line: "Old money, new chrome, quiet streets." },
+  { district: "Glodok", line: "Lanterns over a thousand glowing shopfronts." },
+  { district: "Ancol", line: "Ferris wheels turning over a black sea." },
+  { district: "Ragunan", line: "Zoo gates and something pacing behind them." },
+  { district: "SCBD", line: "Skybridges between towers that never sleep." },
 ];
 
 export function tauntFor(rng, moment) {

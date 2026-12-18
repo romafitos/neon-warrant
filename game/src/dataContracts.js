@@ -1,4 +1,4 @@
-// dataContracts.js - 3 modes and 24 contracts that bend a run's rules.
+// dataContracts.js - 5 modes and 40 contracts that bend a run's rules.
 export const MODES = [
   {
     id: "bounty-hunt", icon: "🎯", name: "BOUNTY HUNT",
@@ -17,6 +17,18 @@ export const MODES = [
     blurb: "Eight bosses, four energy a turn, a multiplier that climbs to the moon. One bust and the pot remembers nothing.",
     rule: "8 bosses · 4 energy · mult cap x12",
     bosses: 8, playerHp: 72, energy: 4, bankHeal: 5, multCap: 12, scoreScale: 1,
+  },
+  {
+    id: "sudden-death", icon: "☠️", name: "SUDDEN DEATH",
+    blurb: "Five bosses, a glass jaw, triple combo bounty. Every turn is a coin flip with teeth, and the Sultan is already waiting.",
+    rule: "5 bosses · 44 health · triple combo bounty",
+    bosses: 5, playerHp: 44, energy: 3, bankHeal: 2, multCap: 9, scoreScale: 3,
+  },
+  {
+    id: "marathon-rain", icon: "🌧️", name: "MARATHON RAIN",
+    blurb: "Ten bosses through one endless monsoon. Deep health, four energy a turn, and a long wet road to the Neon Sultan.",
+    rule: "10 bosses · 4 energy · deep health",
+    bosses: 10, playerHp: 84, energy: 4, bankHeal: 6, multCap: 10, scoreScale: 1,
   },
 ];
 
@@ -45,6 +57,22 @@ export const CONTRACTS = [
   { id: "c22", name: "The Gambler", district: "Depok Edge", danger: 3, text: "Push the multiplier 5 times.", reward: 240, kind: "pushes", target: 5 },
   { id: "c23", name: "No Fear", district: "Merdeka Square", danger: 3, text: "Win a battle below 15 health.", reward: 280, kind: "close-win", target: 1 },
   { id: "c24", name: "Warrant of Warrants", district: "Rooftop of Rooftops", danger: 3, text: "Defeat the Neon Sultan.", reward: 500, kind: "win-run", target: 1 },
+  { id: "c25", name: "Blood Trail", district: "Tebet", danger: 1, text: "Play 8 BLOOD cards in one run.", reward: 130, kind: "suit-plays", suit: "blood", target: 8 },
+  { id: "c26", name: "Chip Trail", district: "Senayan", danger: 1, text: "Play 8 CHIP cards in one run.", reward: 130, kind: "suit-plays", suit: "chip", target: 8 },
+  { id: "c27", name: "Ghost Trail", district: "Kota Tua", danger: 1, text: "Play 8 GHOST cards in one run.", reward: 130, kind: "suit-plays", suit: "ghost", target: 8 },
+  { id: "c28", name: "Four of a Kind", district: "SCBD", danger: 3, text: "Land the QUAD WARRANT combo once.", reward: 340, kind: "combo-kind", combo: "quad", target: 1 },
+  { id: "c29", name: "Double Trouble", district: "Kemang", danger: 2, text: "Land 2 TWO-PAIR combos in one run.", reward: 210, kind: "combo-kind", combo: "two-pair", target: 2 },
+  { id: "c30", name: "Grand Rooftop Run", district: "Menteng", danger: 3, text: "Land the GRAND RUN combo once.", reward: 300, kind: "combo-kind", combo: "grand-run", target: 1 },
+  { id: "c31", name: "Royal Court", district: "Glodok", danger: 3, text: "Land the ROYAL COURT combo once.", reward: 360, kind: "combo-kind", combo: "royal-court", target: 1 },
+  { id: "c32", name: "Triple Stamped", district: "Ancol", danger: 2, text: "Land 2 TRIPLE STAMP combos in one run.", reward: 200, kind: "combo-kind", combo: "trips", target: 2 },
+  { id: "c33", name: "Scrap Dealer", district: "Ragunan", danger: 2, text: "Deal 500 total damage in one run.", reward: 220, kind: "damage-total", target: 500 },
+  { id: "c34", name: "Ladder Climber", district: "Sudirman", danger: 2, text: "Defeat 4 bosses in one run.", reward: 240, kind: "bosses-won", target: 4 },
+  { id: "c35", name: "Bolted Together", district: "Cawang", danger: 2, text: "Carry 3 relics at once.", reward: 200, kind: "relics-owned", target: 3 },
+  { id: "c36", name: "Vault Whale", district: "Senayan", danger: 3, text: "Reach 3,000 total score in one run.", reward: 400, kind: "score-total", target: 3000 },
+  { id: "c37", name: "City Blackout", district: "Inner Ring Road", danger: 3, text: "Deal 120 damage with VOLT cards.", reward: 300, kind: "suit-damage", suit: "volt", target: 120 },
+  { id: "c38", name: "Rain Armour", district: "Sunda Kelapa", danger: 3, text: "Gain 120 shield with GHOST cards.", reward: 300, kind: "suit-shield", suit: "ghost", target: 120 },
+  { id: "c39", name: "Moonshot", district: "Rooftop of Rooftops", danger: 3, text: "Bank at x8 or higher once.", reward: 450, kind: "bank-mult", target: 8 },
+  { id: "c40", name: "Fat Pot", district: "Blok M", danger: 3, text: "Hold 140 pending bounty at once.", reward: 380, kind: "pending-peak", target: 140 },
 ];
 
 export function modeById(id) {
